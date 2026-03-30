@@ -28,11 +28,11 @@ Design and implementation of a layered pipeline from raw JSON → analytical mod
 
 * 🔄 Pipeline Code (Ingestion, Staging and Analytics)
 
-  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/04_data_ingestion
+  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/03_data_ingestion
 
-  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/05_data_staging
+  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/04_data_staging
 
-  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/06_data_analytics
+  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/05_data_analytics
 
 * 📊 Analytical Views
 
