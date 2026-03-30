@@ -16,7 +16,7 @@ The process would follow a clear sequence:
 2. Transform ingestion to staging (Python)
 3. Build analytical dimensions and fact tables (SQL)
 
-This approach keeps the system simple, reduces operational overhead, and is sufficient for a pipeline of this scale.
+This approach keeps the system simple, reduces operational overhead.
 
 ---
 
@@ -25,7 +25,7 @@ This approach keeps the system simple, reduces operational overhead, and is suff
 The pipeline is designed to be easily updated:
 
 - ingestion uses `on duplicate key update`
-- staging and analytics layers overwrite can existing records
+- existing records can be overwritten in staging and analytics layers
 
 This ensures that:
 - failed runs can be safely retried
@@ -40,7 +40,7 @@ In a production system, ingestion runs would also be tracked via a timestamped r
 
 Robust error handling is required to ensure reliability.
 
-- Python ingestion and staging steps should log failures and capture stack traces
+- Python ingestion and staging steps should capture failures and
 - failures should not silently pass; they should fail the pipeline step
 - partial loads should be rolled back where appropriate
 
