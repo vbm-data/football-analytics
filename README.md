@@ -47,9 +47,3 @@ Example of resolving player identities across multiple datasets into a unified m
 * 📄 Approach & Code
 
   https://github.com/vbm-data/football-analytics/blob/main/02_player_mapping
-
----
-
-## 📌 Summary
-
-This repository focuses on building a clean, queryable football data model and demonstrating practical approaches to handling real-world data challenges such as nested event data and inconsistent entity identifiers.
