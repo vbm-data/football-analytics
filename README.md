@@ -18,7 +18,7 @@ Design and implementation of a layered pipeline from raw JSON → analytical mod
 
   https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/02_planning/01_design_and_modelling.md
 
-  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/03_diagrams/01_data_pipeline.md  
+  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/03_diagrams/01_data_pipeline.png  
 
 * ⚙️ Production Considerations
 
