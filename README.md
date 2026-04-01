@@ -16,11 +16,13 @@ Design and implementation of a layered pipeline from raw JSON → analytical mod
 
 * 🧠 Design & Modelling
 
-  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/02-planning/01-design-and-modelling.md
+  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/02_planning/01_design_and_modelling.md
+
+  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/03_diagrams/01_data_pipeline.md  
 
 * ⚙️ Production Considerations
 
-  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/02-planning/02-production-considerations.md
+  https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/02_planning/02_production_considerations.md
 
 * 🗄️ Database Schemas
 
@@ -42,8 +44,20 @@ Design and implementation of a layered pipeline from raw JSON → analytical mod
 
 ### 👤 Part 2 — Player Identity Mapping
 
-Example of resolving player identities across multiple datasets into a unified mapping.
+Example of resolving player identities across multiple datasets into one referanceable resource.
 
-* 📄 Approach & Code
+* 📄 Data Review
 
-  https://github.com/vbm-data/football-analytics/blob/main/02_player_mapping
+  https://github.com/vbm-data/football-analytics/blob/main/02_player_mapping/02_documents/01_data_review.md
+
+* ➿ Approach
+
+  https://github.com/vbm-data/football-analytics/blob/main/02_player_mapping/02_documents/02_approach.md
+
+* 🔄 Transformation Code
+
+  https://github.com/vbm-data/football-analytics/blob/main/02_player_mapping/03_code
+
+* 💾 Final Data Output 
+
+  https://github.com/vbm-data/football-analytics/blob/main/02_player_mapping/04_output/player_mapping.csv

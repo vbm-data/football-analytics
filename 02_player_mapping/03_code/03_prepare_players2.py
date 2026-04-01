@@ -3,28 +3,33 @@ import pandas as pd
 INPUT_FILE = "players2.csv"
 OUTPUT_FILE = "players2_clean.csv"
 
-# Load source file
-# low_memory=False reduced warnings
-df = pd.read_csv(INPUT_FILE, low_memory=False)
+# Load source file into dataframe
+df = pd.read_csv(INPUT_FILE)
 
 # =========================
 # COLUMN MAPPING
 # =========================
-# The file contains duplicate field sets in different case format.
-# For this solution, use the 'player-level' fields consistently, as they are more populated.
+# The dataset contains duplicate columns in different naming formats.
+# Based on profiling, the kebab-case fields (e.g. player-name) are more consistently populated,
+# so these are selected for the cleaned output.
 
 out = pd.DataFrame()
 
 # Source system player identifier
 out["source2_id"] = df["offline-player-id"]
 
-# Player identity fields
+# Core player identity fields used in matching
 out["player_name"] = df["player-name"]
 out["nickname"] = df["player-nickname"]
+
+# Convert date of birth into a consistent datetime type
+# errors="coerce" turns invalid values into nulls rather than breaking the script
 out["date_of_birth"] = pd.to_datetime(df["player-birth-date"], errors="coerce")
+
+# Shared identifier used for highest-confidence matching step
 out["tr_id"] = df["tr_id"]
 
-# Contextual fields retained
+# Contextual fields retained for potential fallback logic or manual review
 out["team_name"] = df["team-name"]
 out["competition_name"] = df["competition-name"]
 out["season_name"] = df["season-name"]
@@ -32,12 +37,11 @@ out["season_name"] = df["season-name"]
 # =========================
 # DEDUPLICATION TO PLAYER GRAIN
 # =========================
-# players2 contains multiple rows per player across seasons / competitions.
-# Reduce it to one preferred row per player before matching.
-#
-# Preference rule:
-# keep the row with the greatest number of populated useful fields
+# players2 contains multiple rows per player across matches, seasons, and competitions.
+# Reduce the dataset to one row per player before matching.
 
+# Create a simple completeness score based on populated fields.
+# This is used to prioritise rows with the most usable information.
 out["completeness_score"] = (
     out["player_name"].notna().astype(int) +
     out["nickname"].notna().astype(int) +
@@ -47,18 +51,24 @@ out["completeness_score"] = (
     out["season_name"].notna().astype(int)
 )
 
+# Sort so the most complete record for each player appears first
 out = out.sort_values(
     ["source2_id", "completeness_score"],
     ascending=[True, False]
 )
 
+# Drop duplicates to keep a single row per player
+# keep="first" retains the most complete record based on the sort above
 out = out.drop_duplicates(subset=["source2_id"], keep="first")
+
+# Remove the helper column after deduplication
 out = out.drop(columns=["completeness_score"])
 
 # =========================
 # OUTPUT
 # =========================
-# Write cleaned player-level dataset for downstream matching
+# Write the cleaned player-level dataset to CSV for use in the mapping step
+# index=False removes row index from the output file
 out.to_csv(OUTPUT_FILE, index=False)
 
 print(f"Wrote {len(out)} rows to {OUTPUT_FILE}")
