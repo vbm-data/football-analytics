@@ -1,6 +1,6 @@
 # Design and Modelling
 
-## Overview
+## 🖼️ Overview
 
 The pipeline follows a layered ELT approach with three schemas:
 
@@ -8,14 +8,12 @@ The pipeline follows a layered ELT approach with three schemas:
 - **staging** — flattened data
 - **analytics** — dimensional model for querying
 
-This structure preserves source data and supports flexible analytics.
-
 ---
 
-## 1. Ingestion Layer
+## 🔀 Ingestion Layer
 
 ### Purpose
-- Store raw StatsBomb JSON as-is
+- Store raw StatsBomb JSON data
 - Enable reprocessing
 - Seperate ingestion and transformation
 
@@ -26,7 +24,7 @@ This structure preserves source data and supports flexible analytics.
 
 ---
 
-## 2. Staging Layer
+## 🤾‍♀️ Staging Layer
 
 ### Purpose
 - Flatten nested JSON
@@ -46,7 +44,7 @@ This allows:
 
 ---
 
-## 3. Analytics Layer
+## 📊 Analytics Layer
 
 ### Purpose
 - Provide a clean, queryable model
@@ -60,24 +58,20 @@ This allows:
 
 ---
 
-## Grain and Aggregation
+## 🎚️ Grain and Aggregation
 
 The analytical model keeps **event-level grain**.
 
 This enables, for example:
 
 - passes per player  
-- passes per match  
-- passes per player per match  
-- xG by player/team/match  
-
+- passes per team 
 
 ### Chosen Approach: Event-Level Fact Table
 
 **Pros**
 - Maximum flexibility
 - Supports all downstream use cases
-- Aligns with StatsBomb structure
 
 **Cons**
 - Larger data volume
@@ -100,7 +94,7 @@ Example: passes per player per match
 
 ---
 
-## Maintainability
+## 🔧 Maintainability
 
 The layered approach improves maintainability by:
 

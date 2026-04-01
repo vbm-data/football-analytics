@@ -1,6 +1,6 @@
 # Data Review
 
-## Overview
+## 🖼️ Overview
 
 Two datasets containing player information from different sources.
 
@@ -9,7 +9,7 @@ Two datasets containing player information from different sources.
 
 ---
 
-## Dataset 1 — players1.parquet
+## 1️⃣ Dataset 1 — players1.parquet
 
 ### Observations
 
@@ -35,7 +35,7 @@ Two datasets containing player information from different sources.
 ```
 ---
 
-## Dataset 2 — players2.csv
+## 2️⃣ Dataset 2 — players2.csv
 
 ### Observations
 
@@ -65,7 +65,7 @@ Two datasets containing player information from different sources.
 
 ---
 
-## Plan
+## 🗺️ Plan
 
 ### Use `tr_id` as Primary Match
 
@@ -86,7 +86,7 @@ Before matching:
 
 ---
 
-## Key Risks
+## ❗ Key Risks
 
 * Duplicate players in dataset 2 leading to over-matching
 * Inconsistent name formats (e.g. accents, middle names)

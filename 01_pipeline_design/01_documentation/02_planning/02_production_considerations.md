@@ -1,14 +1,14 @@
 # Production Considerations
 
-## Overview
+## 🖼️ Overview
 
 The pipeline is designed as a modular ELT process that ingests StatsBomb open data, stages it into a relational structure, and exposes an analytical model for downstream use. To operate reliably in production, the pipeline must be scheduled, monitored and scalable.
 
 ---
 
-## Scheduling
+## ⌚ Scheduling
 
-The ingestion and transformation steps would be scheduled using the available and suitable mechanisms such as Windows Task Scheduler, cron jobs (on Linux), or a lightweight Python scheduler such as APScheduler. The timing of the schedule would be dependant on data availability.
+The ingestion and transformation steps would be scheduled using available and suitable tools, such as Windows Task Scheduler, cron jobs (on Linux), or a lightweight Python scheduler such as APScheduler. The timing of the schedule would be dependant on data availability.
 
 The process would follow a clear sequence:
 
@@ -20,7 +20,7 @@ This approach keeps the system simple, reduces operational overhead.
 
 ---
 
-## Re-runs
+## ♻️ Re-runs
 
 The pipeline is designed to be easily updated:
 
@@ -36,11 +36,11 @@ In a production system, ingestion runs would also be tracked via a timestamped r
 
 ---
 
-## Error Handling and Monitoring
+## ⛔ Error Handling and Monitoring
 
 Robust error handling is required to ensure reliability.
 
-- Python ingestion and staging steps should capture failures and
+- Python ingestion and staging steps should capture failures
 - failures should not silently pass; they should fail the pipeline step
 - partial loads should be rolled back where appropriate
 
@@ -51,7 +51,7 @@ Monitoring would include:
 
 ---
 
-## Data Quality and Validation
+## ❔ Data Quality and Validation
 
 Data quality checks would be implemented at key points:
 
@@ -68,7 +68,7 @@ These checks help detect upstream data issues early.
 
 ---
 
-## Incremental Loading
+## 🛻 Incremental Loading
 
 The current implementation performs full loads. In production, this would be optimised to incremental processing.
 
@@ -82,7 +82,7 @@ This reduces compute cost and improves runtime efficiency.
 
 ---
 
-## Performance and Scalability
+## 📈 Performance and Scalability
 
 As data volume grows across multiple competitions and seasons, performance becomes important.
 
@@ -94,9 +94,9 @@ Future improvements could include:
 
 ---
 
-## Deployment
+## 🪂 Deployment
 
-The pipeline would ideally be containerised (e.g. Docker) and deployed as part of a scheduled job or workflow system. Environment configuration (database credentials, paths, parameters) would be managed via environment variables or a secrets manager.
+The pipeline would ideally be containerised (e.g. Docker) and deployed as part of a scheduled job. Environment configuration (database credentials, paths, parameters) would be managed via environment variables.
 
 This ensures:
 - reproducibility

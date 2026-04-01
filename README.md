@@ -1,26 +1,26 @@
-# ⚽ Football Data Platform
+# Football Data Platform
 
-A lightweight football data platform built using the StatsBomb Open Data to demonstrate:
+A football data pipeline project working with StatsBomb Open Data and other fragmented data sources. Showcasing the following; 
 
-* event-level data ingestion and modelling
-* analytical querying for performance and scouting use cases
-* data cleansing and identity resolution across sources
+* data ingestion and modelling
+* analytical querying
+* data cleansing and merging
 
 ---
 
 ## 📂 Repository Structure
 
-### 📦 Part 1 — ELT Pipeline
+### Part 1 — ELT Pipeline
 
-Design and implementation of a layered pipeline from raw JSON → analytical model.
+Design and implementation of a layered pipeline from raw JSON into an analytical model.
 
-* 🧠 Design & Modelling
+* ⚙️ Design & Modelling
 
   https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/02_planning/01_design_and_modelling.md
 
   https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/03_diagrams/01_data_pipeline.png  
 
-* ⚙️ Production Considerations
+* 🧠 Production Considerations
 
   https://github.com/vbm-data/football-analytics/blob/main/01_pipeline_design/01_documentation/02_planning/02_production_considerations.md
 
@@ -42,9 +42,9 @@ Design and implementation of a layered pipeline from raw JSON → analytical mod
 
 ---
 
-### 👤 Part 2 — Player Identity Mapping
+### Part 2 — Player Identity Mapping
 
-Example of resolving player identities across multiple datasets into one referanceable resource.
+Example of matching player identities across two datasets into one referenceable resource.
 
 * 📄 Data Review
 

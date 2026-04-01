@@ -1,8 +1,6 @@
-# Player Identity Mapping
+# Player Identity Mapping Approach
 
-## Approach
-
-### 1. Preparation
+## 📋 Preparation
 
 Both datasets were standardised to a consistent player-level structure:
 
@@ -13,21 +11,21 @@ Both datasets were standardised to a consistent player-level structure:
 
 ---
 
-### 2. Matching Strategy
+## 👬 Matching Strategy
 
 Matching was performed in priority order, with each step removing matched records before proceeding.
 
-#### Step 1 — Exact `tr_id` Match
+### Step 1 — Exact `tr_id` Match
 - Primary matching method
 - Highest confidence
 - Direct link between providers
 
-#### Step 2 — Exact Name + Date of Birth
+### Step 2 — Exact Name + Date of Birth
 - Applied where `tr_id` is missing
 - Uses normalised name and standardised date
 - Reduces risk of false matches compared to name-only matching
 
-#### Step 3 — Fuzzy Name + Date of Birth
+### Step 3 — Fuzzy Name + Date of Birth
 - Final fallback
 - Uses similarity scoring on name variants
 - Restricted to records with matching date of birth
@@ -35,7 +33,7 @@ Matching was performed in priority order, with each step removing matched record
 
 ---
 
-### 3. Output Construction
+## 💾 Output Construction
 
 - Results from each matching stage are combined into a single table
 - Matches are ordered by confidence (highest first)
@@ -50,7 +48,7 @@ Final output includes:
 
 ---
 
-## Limitations
+## ⏹️ Limitations
 
 - Players with identical names and date of birth may still be incorrectly matched
 - Fuzzy matching is intentionally strict and may miss valid matches (0 found in output)
@@ -59,7 +57,7 @@ Final output includes:
 
 ---
 
-## Potential Improvements
+## 🔧 Potential Improvements
 
 - Introduce a review table for low-confidence matches
 - Incorporate additional attributes (team, competition) into matching logic

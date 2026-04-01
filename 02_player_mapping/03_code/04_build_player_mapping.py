@@ -218,6 +218,7 @@ mapping = mapping.drop_duplicates(subset=["source1_id", "source2_id"], keep="fir
 # =========================
 # Write the final mapping table to CSV so it can be reviewed and submitted easily.
 # index=False removes row index as an extra output column.
+mapping["tr_id"] = mapping["tr_id"].astype("Int64").astype(str) # Noticed tr_id's all had .0 on the end. Formatted at this point to remove
 mapping.to_csv(OUTPUT_FILE, index=False)
 
 print(f"Wrote {len(mapping)} rows to {OUTPUT_FILE}")
